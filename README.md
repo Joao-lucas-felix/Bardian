@@ -5,6 +5,43 @@ que estão começando a compor. A proposta é experimentar uma ideia, ouvir o
 resultado e compreender as relações musicais envolvidas no mesmo ambiente.
 Este repositório faz parte de um Trabalho de Conclusão de Curso (TCC).
 
+## Acesso e primeiros passos
+
+O Bardian está disponível em [bardian.onrender.com](https://bardian.onrender.com).
+Após um período sem acessos, a hospedagem gratuita pode levar cerca de um minuto
+para abrir a página.
+
+1. Selecione **Criar conta** e informe um e-mail e uma senha.
+2. Abra **Minhas composições**, escolha **Nova composição**, dê um nome à música e
+   avance para **Primeiros sons**.
+3. Escolha andamento, tônica, modo e instrumento. É possível ouvir uma proposta
+   de acordes ou seguir com a harmonia vazia em **Começar na harmonia**.
+4. No editor, organize os acordes, use **Ouvir harmonia** para escutar o resultado
+   e **Salvar** para registrar as alterações. O **Caminho do Bardo** oferece aulas
+   introdutórias com exemplos musicais.
+
+### Instrumentos disponíveis para ouvir
+
+Os limites de recursos do plano gratuito do Render impedem o carregamento do
+banco FluidR3 nesta instalação. Por isso, os 11 timbres que dependem desse banco
+podem mostrar uma mensagem de erro sem descrição específica, e o áudio pode não
+ser reproduzido. Para ouvir a harmonia, escolha um dos timbres
+sintéticos abaixo no campo **Instrumento** ou **Timbre**. Eles não precisam baixar
+o banco FluidR3:
+
+| Timbre | Identificador |
+| --- | --- |
+| Sintetizador suave | `synth` |
+| Pad sintético | `harmony_pad` |
+| Dedilhado sintético | `harmony_pluck` |
+| Órgão sintético | `harmony_organ` |
+
+O áudio ainda requer um navegador com suporte a AudioWorklet e WebAssembly. As
+contas, composições e imagens ficam em armazenamento temporário e podem ser
+perdidas após suspensão, reinício ou nova publicação do serviço. Esta instalação
+é destinada à avaliação do TCC; não guarde nela trabalhos que precisem ser
+preservados.
+
 ## O que já é possível fazer
 
 - **Gerenciar composições:** criar uma música com nome e capa opcional, buscar,
@@ -137,39 +174,3 @@ endereços de exemplo e precisa ser ajustado para um ambiente real.
 As entregas verificadas do TCC são registradas em `config/dev_reports.yml`.
 Páginas e experimentos antigos preservados em `app/legacy/` e `docs/legacy/`
 servem apenas como referência acadêmica.
-
-
-## Demonstração para a banca
-
-Acesse [Bardian no Render](https://bardian.onrender.com) e crie uma conta pelo
-link **Criar conta**. O serviço foi publicado com a imagem do `Dockerfile` para
-uma demonstração temporária do TCC.
-
-O plano gratuito pode suspender o serviço após um período sem acesso; a primeira
-abertura pode levar cerca de um minuto. O banco SQLite e os arquivos enviados
-ficam no armazenamento temporário da instância. Contas, composições e imagens
-podem desaparecer após reinício, suspensão ou novo deploy. Não use esta
-instância para guardar trabalhos que precisem ser preservados.
-
-
-### Áudio e instrumentos nesta demonstração
-
-Durante os testes no Render gratuito, não foi possível carregar no navegador o
-banco FluidR3 usado por 11 timbres acústicos e elétricos. Portanto, a reprodução
-com esses timbres não está garantida nesta instância. O banco tem cerca de 148 MB
-e seu carregamento inicial depende de transferência, memória e armazenamento no
-navegador; a causa específica da falha no Render ainda não foi isolada.
-
-No editor de harmonia, estes timbres usam síntese e **não precisam baixar o
-banco FluidR3**:
-
-| Timbre na interface | Identificador |
-| --- | --- |
-| Sintetizador suave | `synth` |
-| Pad sintético | `harmony_pad` |
-| Dedilhado sintético | `harmony_pluck` |
-| Órgão sintético | `harmony_organ` |
-
-Para demonstrar a reprodução, selecione um desses quatro timbres. Eles ainda
-dependem do motor de áudio carregado no navegador e dos recursos AudioWorklet e
-WebAssembly; dispensar o FluidR3 não garante áudio em todos os dispositivos.
