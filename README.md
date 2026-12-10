@@ -137,3 +137,16 @@ endereços de exemplo e precisa ser ajustado para um ambiente real.
 As entregas verificadas do TCC são registradas em `config/dev_reports.yml`.
 Páginas e experimentos antigos preservados em `app/legacy/` e `docs/legacy/`
 servem apenas como referência acadêmica.
+
+
+## Demonstração para a banca
+
+Acesse [Bardian no Render](https://bardian.onrender.com) e crie uma conta pelo
+link **Criar conta**. O serviço foi publicado com a imagem do `Dockerfile` para
+uma demonstração temporária do TCC.
+
+O plano gratuito pode suspender o serviço após um período sem acesso; a primeira
+abertura pode levar cerca de um minuto. O banco SQLite e os arquivos enviados
+ficam no armazenamento temporário da instância. Contas, composições e imagens
+podem desaparecer após reinício, suspensão ou novo deploy. Não use esta
+instância para guardar trabalhos que precisem ser preservados.
