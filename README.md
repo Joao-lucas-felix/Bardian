@@ -150,3 +150,26 @@ abertura pode levar cerca de um minuto. O banco SQLite e os arquivos enviados
 ficam no armazenamento temporário da instância. Contas, composições e imagens
 podem desaparecer após reinício, suspensão ou novo deploy. Não use esta
 instância para guardar trabalhos que precisem ser preservados.
+
+
+### Áudio e instrumentos nesta demonstração
+
+Durante os testes no Render gratuito, não foi possível carregar no navegador o
+banco FluidR3 usado por 11 timbres acústicos e elétricos. Portanto, a reprodução
+com esses timbres não está garantida nesta instância. O banco tem cerca de 148 MB
+e seu carregamento inicial depende de transferência, memória e armazenamento no
+navegador; a causa específica da falha no Render ainda não foi isolada.
+
+No editor de harmonia, estes timbres usam síntese e **não precisam baixar o
+banco FluidR3**:
+
+| Timbre na interface | Identificador |
+| --- | --- |
+| Sintetizador suave | `synth` |
+| Pad sintético | `harmony_pad` |
+| Dedilhado sintético | `harmony_pluck` |
+| Órgão sintético | `harmony_organ` |
+
+Para demonstrar a reprodução, selecione um desses quatro timbres. Eles ainda
+dependem do motor de áudio carregado no navegador e dos recursos AudioWorklet e
+WebAssembly; dispensar o FluidR3 não garante áudio em todos os dispositivos.
