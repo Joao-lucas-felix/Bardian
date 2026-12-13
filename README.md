@@ -11,5 +11,6 @@ implementação ainda serão estudados e documentados. A nova versão poderá
 modificar e ampliar o comportamento do protótipo; não há compromisso de
 transportá-lo integralmente de uma só vez.
 
-Consulte o [registro inicial da migração](docs/migracao-arquitetura.md) e as
-[regras de desenvolvimento desta etapa](AGENTS.md).
+O planejamento começa no [índice do cofre de conhecimento](cofre/00-indice.md).
+As [regras de desenvolvimento desta etapa](AGENTS.md) orientam a documentação
+e as futuras implementações.

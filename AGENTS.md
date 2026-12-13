@@ -23,8 +23,8 @@ comportamento ou tecnologia anterior será transportado para esta branch, nem
 que a migração ocorrerá de uma só vez. A nova versão poderá modificar e evoluir
 as funcionalidades antes de obter resultados equivalentes.
 
-O [registro inicial da migração](docs/migracao-arquitetura.md) indica a direção
-do trabalho sem fixar serviços ou tecnologias.
+O [índice do cofre](cofre/00-indice.md) é o ponto de entrada do planejamento
+da migração, sem fixar serviços ou tecnologias.
 
 ## Documentação e legibilidade do código
 
