@@ -7,6 +7,10 @@ Abra a pasta `cofre/` como um vault no Obsidian e comece pelas notas abaixo.
 
 - [Guia de navegação para agentes](01-guia-para-agentes.md): explica como ler,
   relacionar, verificar e atualizar as notas deste cofre.
+- [API Gateway](servicos/api-gateway.md): proposta inicial de responsabilidades
+  da entrada das chamadas externas e de seus limites.
+- [Autenticação com JWT](servicos/autenticacao-jwt.md): proposta inicial de
+  responsabilidades pela identidade e pelos tokens.
 
 ## Temas a documentar
 
@@ -16,7 +20,7 @@ estudado com o autor.
 
 - Objetivos e limites da nova versão.
 - Capacidades musicais e modelo de domínio.
-- Responsabilidades e fronteiras dos serviços.
+- Responsabilidades e fronteiras dos demais serviços.
 - Contratos, requisições, respostas e endpoints.
 - Integrações, tecnologias e infraestrutura.
 - Estratégia de testes e validação manual.
