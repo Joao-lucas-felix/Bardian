@@ -33,17 +33,12 @@ Autenticar uma identidade não implica conceder acesso a todas as operações.
 
 ## Decisões pendentes
 
-- Se cadastro, recuperação de acesso e dados de perfil pertencem a este serviço
-  ou a capacidades separadas.
-- Quais tipos de token existirão e como ocorrerão renovação, encerramento de
-  sessão e eventual revogação.
-- Quais afirmações serão incluídas nos JWTs, seus prazos de validade, público
-  destinatário e regras de verificação.
-- Onde os tokens serão verificados durante as chamadas protegidas e como o
-  Gateway e os demais serviços compartilharão o contexto de identidade.
-- Contratos de requisição, resposta e erro, assim como tecnologias, chaves e
-  algoritmos. A implementação de JWT deverá considerar as práticas de segurança
-  da [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725.html).
+As questões que precisam de decisão antes de definir contratos e testes estão
+centralizadas em [decisões de identidade e acesso](../identidade/decisoes-em-aberto.md).
+A implementação de JWT deverá considerar as práticas de segurança da
+[RFC 8725](https://www.rfc-editor.org/rfc/rfc8725.html).
 
-Esses pontos serão estudados antes da escrita dos testes e da implementação.
+Para aprofundar o escopo, consulte os [fluxos de autenticação](../identidade/fluxos-de-autenticacao.md)
+e a nota sobre [usuários e roles](../identidade/usuarios-e-roles.md). Esses
+pontos serão estudados antes da escrita dos testes e da implementação.
 Volte ao [índice do cofre](../00-indice.md).

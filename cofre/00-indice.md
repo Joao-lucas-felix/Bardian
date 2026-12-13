@@ -11,6 +11,12 @@ Abra a pasta `cofre/` como um vault no Obsidian e comece pelas notas abaixo.
   da entrada das chamadas externas e de seus limites.
 - [Autenticação com JWT](servicos/autenticacao-jwt.md): proposta inicial de
   responsabilidades pela identidade e pelos tokens.
+- [Fluxos de autenticação](identidade/fluxos-de-autenticacao.md): casos de uso
+  conceituais, resultados esperados e limites ainda abertos.
+- [Usuários e roles](identidade/usuarios-e-roles.md): vocabulário e fronteiras
+  entre identidade, papéis e autorização de recursos.
+- [Decisões de identidade e acesso](identidade/decisoes-em-aberto.md): decisões
+  necessárias antes de definir contratos, testes e implementação.
 
 ## Temas a documentar
 
