@@ -1,6 +1,6 @@
 # auth-service
 
-**Estado:** fronteira inicial aprovada; contratos REST e implementação pendentes.
+**Estado:** fronteira inicial aprovada; bootstrap implementado e contratos de domínio pendentes.
 
 Este microserviço reúne autenticação, contas, credenciais, roles gerais e o
 ciclo de vida dos tokens. Ele identifica a pessoa e emite JWTs. Cada serviço
@@ -28,5 +28,8 @@ Argon2id; JWTs usam RS256 com chaves públicas publicadas por JWKS.
 
 O [API Gateway](api-gateway.md) é uma proposta de entrada das chamadas
 externas. Seus detalhes ainda não definem os contratos deste serviço.
+
+A [rota de saudação](auth-service/contratos.md) verifica a execução local do
+bootstrap. Ela não representa uma operação de identidade.
 
 Volte ao [índice do cofre](../00-indice.md).

@@ -30,7 +30,11 @@ cd servicos/auth-service
 
 O perfil `bootstrap` permite iniciar a aplicação sem banco enquanto a
 infraestrutura local da issue #36 não está pronta. Ainda não existem rotas de
-negócio. Se a porta padrão estiver ocupada, acrescente
+negócio. Para verificar a execução sem credenciais, acesse
+`http://localhost:8080/api/v1/greeting?name=Joao`; a resposta esperada é
+`{"message":"Hello, Joao!"}`. As demais rotas continuam protegidas.
+
+Se a porta padrão estiver ocupada, acrescente
 `--server.port=18082` aos argumentos do comando de execução. Para a
 configuração padrão com banco, forneça as variáveis
 `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e

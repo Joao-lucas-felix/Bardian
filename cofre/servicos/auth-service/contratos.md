@@ -1,11 +1,18 @@
 # Contratos — auth-service
 
-**Estado:** exposição REST prevista; nenhum método, caminho, payload ou código
-de resposta está aprovado.
+**Estado:** rota de verificação local existente; contratos de domínio pendentes.
 
 Volte à [visão do serviço](../auth-service.md). Esta nota é a fonte para
 os contratos HTTP. As regras de negócio estão em [Services](services.md), e o
 significado dos dados está em [Models](models.md).
+
+## Verificação do bootstrap
+
+`GET /api/v1/greeting` aceita o parâmetro opcional `name` e devolve
+`{"message":"Hello, <name>!"}` com status 200. Sem `name`, usa `World`.
+A rota é pública para permitir a verificação local sem credenciais; não fornece
+dados de conta nem autenticação. As demais rotas continuam protegidas enquanto
+os contratos de domínio são definidos.
 
 ## Operações a especificar
 
