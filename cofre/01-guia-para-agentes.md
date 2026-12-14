@@ -24,5 +24,5 @@ registre no PR as verificações executadas. O fluxo completo, incluindo revisã
 e fechamento manual da issue, está no [AGENTS.md](../AGENTS.md). A convenção de
 nomes evita tecnologias, ferramentas e agentes em branches, PRs e comentários;
 use o domínio ou comportamento e o número da issue, como em
-`issue/35-bootstrap-identidade`. A [branch `main` do protótipo](https://github.com/Joao-lucas-felix/Bardian/tree/main)
+`issue/35-bootstrap-auth-service`. A [branch `main` do protótipo](https://github.com/Joao-lucas-felix/Bardian/tree/main)
 serve apenas como referência.

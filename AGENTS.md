@@ -109,7 +109,7 @@ alterar a base dos PRs sem decisão explícita do autor.
    branch da issue. Verificar se a branch de base existe no GitHub e, caso
    ainda não exista, preparar sua publicação separadamente com o autor. Não
    incluir alterações de outras etapas no commit ou PR. Nomear a branch de
-   modo que identifique a issue, por exemplo `issue/35-bootstrap-identidade`.
+   modo que identifique a issue, por exemplo `issue/35-bootstrap-auth-service`.
 3. Seguir o planejamento e o ciclo de testes desta documentação. Fazer commits
    pequenos e descritivos, vinculados ao mesmo escopo.
 4. Abrir o PR para `migration-micro-services` com referência `Refs #N`, resumo

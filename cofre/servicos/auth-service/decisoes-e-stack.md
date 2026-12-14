@@ -1,8 +1,8 @@
-# Decisões e stack — identidade e acesso
+# Decisões e stack — auth-service
 
 **Estado:** escolhas abaixo aprovadas pelo autor; os itens finais seguem pendentes.
 
-Volte à [visão do serviço](../identidade-e-acesso.md). Esta nota registra a
+Volte à [visão do serviço](../auth-service.md). Esta nota registra a
 configuração vigente necessária para planejar e implementar o serviço.
 
 ## Fronteira e integração
@@ -27,7 +27,7 @@ configuração vigente necessária para planejar e implementar o serviço.
 | Senhas | Argon2id pelo `PasswordEncoder` do Spring Security. |
 | JWT e chaves | Assinatura assimétrica RS256; publicação de chaves públicas por JWKS. |
 
-Para o bootstrap da [issue #35](../../../docs/issues/identidade-01-bootstrap.md),
+Para o bootstrap da [issue #35](../../../docs/issues/auth-service-01-bootstrap.md),
 o autor confirmou em 14/12/2026: Spring Boot **4.2.0**, Kotlin **2.4.21**,
 Java **25** e Gradle **9.9.4**. O projeto foi gerado pelo Spring Initializr.
 O perfil `bootstrap` inicia o contexto sem conexão com o banco apenas nesta

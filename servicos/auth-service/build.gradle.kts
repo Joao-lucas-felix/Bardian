@@ -7,7 +7,7 @@ plugins {
 
 group = "dev.bardian"
 version = "0.0.1-SNAPSHOT"
-description = "Servico de identidade e acesso do Bardian"
+description = "Serviço auth-service do Bardian"
 
 java {
 	toolchain {

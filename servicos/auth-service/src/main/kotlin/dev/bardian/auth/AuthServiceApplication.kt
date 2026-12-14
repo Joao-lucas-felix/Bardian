@@ -1,16 +1,16 @@
-package dev.bardian.identidade
+package dev.bardian.auth
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 /**
- * Inicializa o serviço de identidade e acesso.
+ * Inicializa o auth-service.
  * As capacidades de domínio serão adicionadas em incrementos posteriores.
  */
 @SpringBootApplication
-class IdentidadeEAcessoApplication
+class AuthServiceApplication
 
 /** Inicia a aplicação com os argumentos recebidos da linha de comando. */
 fun main(args: Array<String>) {
-	runApplication<IdentidadeEAcessoApplication>(*args)
+	runApplication<AuthServiceApplication>(*args)
 }

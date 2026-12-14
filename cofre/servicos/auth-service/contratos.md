@@ -1,9 +1,9 @@
-# Contratos — identidade e acesso
+# Contratos — auth-service
 
 **Estado:** exposição REST prevista; nenhum método, caminho, payload ou código
 de resposta está aprovado.
 
-Volte à [visão do serviço](../identidade-e-acesso.md). Esta nota é a fonte para
+Volte à [visão do serviço](../auth-service.md). Esta nota é a fonte para
 os contratos HTTP. As regras de negócio estão em [Services](services.md), e o
 significado dos dados está em [Models](models.md).
 

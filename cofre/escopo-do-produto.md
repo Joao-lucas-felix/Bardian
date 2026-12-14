@@ -15,15 +15,15 @@ A [versão anterior na branch `main`](https://github.com/Joao-lucas-felix/Bardia
 serve como referência e não determina as funcionalidades da nova versão. O
 planejamento de uma arquitetura de microserviços continua em andamento, com
 [API Gateway](servicos/api-gateway.md) em proposta e o
-[serviço de identidade e acesso](servicos/identidade-e-acesso.md) com fronteira
+[auth-service](servicos/auth-service.md) com fronteira
 inicial aprovada. As escolhas vigentes e pendências desse serviço estão em sua
-[nota de decisões e stack](servicos/identidade-e-acesso/decisoes-e-stack.md).
+[nota de decisões e stack](servicos/auth-service/decisoes-e-stack.md).
 
 ## Perguntas de produto para revisão
 
 Escreva as respostas e marque cada caixa quando a decisão correspondente tiver
 sido registrada. As pendências de identidade estão nas notas do
-[serviço de identidade e acesso](servicos/identidade-e-acesso.md).
+[auth-service](servicos/auth-service.md).
 
 - [ ] Para quem será feita a primeira versão utilizável e o que uma pessoa
   deverá conseguir demonstrar ao experimentar o Bardian no portfólio?

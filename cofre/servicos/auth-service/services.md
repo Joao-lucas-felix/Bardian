@@ -1,8 +1,8 @@
-# Services — identidade e acesso
+# Services — auth-service
 
 **Estado:** fronteira e políticas indicadas abaixo aprovadas; detalhes de fluxo pendentes.
 
-Volte à [visão do serviço](../identidade-e-acesso.md). Os dados são descritos
+Volte à [visão do serviço](../auth-service.md). Os dados são descritos
 em [Models](models.md); métodos, caminhos e payloads pertencem a
 [Contratos](contratos.md).
 

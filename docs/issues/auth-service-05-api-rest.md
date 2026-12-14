@@ -1,4 +1,4 @@
-# Identidade e acesso: expor o serviço por API REST
+# auth-service: expor o serviço por API REST
 
 **GitHub:** [#39](https://github.com/Joao-lucas-felix/Bardian/issues/39)
 ## Dependência
@@ -7,7 +7,7 @@ Bloqueada por [#38](https://github.com/Joao-lucas-felix/Bardian/issues/38).
 
 ## Objetivo
 
-Expor os casos de uso do serviço único de identidade e acesso por uma API REST
+Expor os casos de uso do auth-service por uma API REST
 em Spring Boot com Spring Web (MVC), com contratos documentados e verificáveis.
 
 ## Escopo
@@ -53,6 +53,6 @@ a validação local do token nos serviços de destino.
 
 ## Referências
 
-[Contratos](../../cofre/servicos/identidade-e-acesso/contratos.md),
-[Services](../../cofre/servicos/identidade-e-acesso/services.md) e
-[visão do serviço](../../cofre/servicos/identidade-e-acesso.md).
+[Contratos](../../cofre/servicos/auth-service/contratos.md),
+[Services](../../cofre/servicos/auth-service/services.md) e
+[visão do serviço](../../cofre/servicos/auth-service.md).

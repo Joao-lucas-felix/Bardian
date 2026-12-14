@@ -16,13 +16,13 @@ O [escopo atual](cofre/escopo-do-produto.md) e o planejamento estão no
 As [regras de desenvolvimento desta etapa](AGENTS.md) orientam a documentação
 e as futuras implementações.
 
-## Serviço de identidade e acesso
+## auth-service
 
-A base do serviço está em [servicos/identidade-e-acesso](servicos/identidade-e-acesso).
+A base do serviço está em [servicos/auth-service](servicos/auth-service).
 Requer Java 25. Na pasta do serviço, use o Gradle Wrapper:
 
 ```bash
-cd servicos/identidade-e-acesso
+cd servicos/auth-service
 ./gradlew clean build
 ./gradlew test
 ./gradlew bootRun --args='--spring.profiles.active=bootstrap'
@@ -38,4 +38,4 @@ configuração padrão com banco, forneça as variáveis
 Compose na próxima issue. Não salve credenciais no repositório.
 
 As versões e dependências aprovadas constam em
-[decisões e stack](cofre/servicos/identidade-e-acesso/decisoes-e-stack.md).
+[decisões e stack](cofre/servicos/auth-service/decisoes-e-stack.md).

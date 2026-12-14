@@ -1,4 +1,4 @@
-package dev.bardian.identidade
+package dev.bardian.auth
 
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Test
@@ -13,12 +13,12 @@ import org.springframework.test.context.ActiveProfiles
  */
 @SpringBootTest
 @ActiveProfiles("bootstrap")
-class IdentidadeEAcessoApplicationTests(
+class AuthServiceApplicationTests(
     @Autowired private val contexto: ApplicationContext,
 ) {
     /** Confirma que a aplicação está disponível no contexto iniciado para o teste. */
     @Test
     fun contextoInicializaSemBanco() {
-        assertNotNull(contexto.getBean(IdentidadeEAcessoApplication::class.java))
+        assertNotNull(contexto.getBean(AuthServiceApplication::class.java))
     }
 }
