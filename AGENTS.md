@@ -109,7 +109,7 @@ alterar a base dos PRs sem decisão explícita do autor.
    branch da issue. Verificar se a branch de base existe no GitHub e, caso
    ainda não exista, preparar sua publicação separadamente com o autor. Não
    incluir alterações de outras etapas no commit ou PR. Nomear a branch de
-   modo que identifique a issue, por exemplo `codex/35-bootstrap-identidade`.
+   modo que identifique a issue, por exemplo `issue/35-bootstrap-identidade`.
 3. Seguir o planejamento e o ciclo de testes desta documentação. Fazer commits
    pequenos e descritivos, vinculados ao mesmo escopo.
 4. Abrir o PR para `migration-micro-services` com referência `Refs #N`, resumo
@@ -128,6 +128,12 @@ issue que seu diff resolve. Mudanças futuras nesta política precisam ser
 registradas aqui e comunicadas ao autor. Consulte a
 [documentação do GitHub sobre vínculo entre PR e issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 para o comportamento das palavras de fechamento.
+
+Não usar nomes de tecnologias, ferramentas ou agentes, como Codex, em nomes de
+branches, títulos ou descrições de PRs e comentários no código ou no GitHub.
+Nesses locais, descrever o domínio ou comportamento da mudança e, quando
+aplicável, incluir o número da issue. Detalhes técnicos necessários ficam na
+documentação do serviço e nos arquivos de configuração correspondentes.
 
 ## Evolução controlada
 
