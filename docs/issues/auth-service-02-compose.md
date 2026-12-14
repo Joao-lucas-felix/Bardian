@@ -1,4 +1,4 @@
-# Identidade e acesso: subir Spring e PostgreSQL com Compose
+# auth-service: subir Spring e PostgreSQL com Compose
 
 **GitHub:** [#36](https://github.com/Joao-lucas-felix/Bardian/issues/36)
 ## Dependência
@@ -11,7 +11,7 @@ Fornecer um ambiente local reproduzível que inicie o microserviço Spring e o P
 
 ## Trabalho previsto
 
-- [ ] Definir com o autor as versões das imagens, a estratégia de build da aplicação e a política de configuração local; registrar as escolhas necessárias em `cofre/servicos/identidade-e-acesso/decisoes-e-stack.md`.
+- [ ] Definir com o autor as versões das imagens, a estratégia de build da aplicação e a política de configuração local; registrar as escolhas necessárias em `cofre/servicos/auth-service/decisoes-e-stack.md`.
 - [ ] Criar Dockerfile para construir e executar a aplicação Spring e um `compose.yaml` com aplicação e PostgreSQL.
 - [ ] Configurar a conexão JDBC por variáveis de ambiente, sem credenciais reais no Git; fornecer exemplo de configuração local e orientar o uso no README.
 - [ ] Persistir os dados do PostgreSQL em volume nomeado e aguardar sua prontidão antes da inicialização da aplicação.
@@ -32,4 +32,4 @@ Esta issue prepara o ambiente de desenvolvimento. Ela não define deploy de prod
 
 ## Referências
 
-[Visão do serviço](../../cofre/servicos/identidade-e-acesso.md) e [decisões e stack](../../cofre/servicos/identidade-e-acesso/decisoes-e-stack.md).
+[Visão do serviço](../../cofre/servicos/auth-service.md) e [decisões e stack](../../cofre/servicos/auth-service/decisoes-e-stack.md).

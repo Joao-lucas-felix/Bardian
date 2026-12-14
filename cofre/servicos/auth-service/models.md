@@ -1,8 +1,8 @@
-# Models — identidade e acesso
+# Models — auth-service
 
 **Estado:** dados propostos e algumas regras aprovadas; esquema de persistência pendente.
 
-Volte à [visão do serviço](../identidade-e-acesso.md).
+Volte à [visão do serviço](../auth-service.md).
 
 ## Conta
 

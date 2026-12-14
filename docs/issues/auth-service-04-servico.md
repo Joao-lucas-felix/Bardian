@@ -1,4 +1,4 @@
-# Identidade e acesso: implementar regras e configuração do serviço
+# auth-service: implementar regras e configuração do serviço
 
 **GitHub:** [#38](https://github.com/Joao-lucas-felix/Bardian/issues/38)
 ## Dependência
@@ -64,6 +64,6 @@ recuperação e estratégia de entrega de email.
 
 ## Referências
 
-[Services](../../cofre/servicos/identidade-e-acesso/services.md),
-[Models](../../cofre/servicos/identidade-e-acesso/models.md) e
-[decisões e stack](../../cofre/servicos/identidade-e-acesso/decisoes-e-stack.md).
+[Services](../../cofre/servicos/auth-service/services.md),
+[Models](../../cofre/servicos/auth-service/models.md) e
+[decisões e stack](../../cofre/servicos/auth-service/decisoes-e-stack.md).

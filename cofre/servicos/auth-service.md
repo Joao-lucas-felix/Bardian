@@ -1,6 +1,6 @@
-# Serviço de identidade e acesso
+# auth-service
 
-**Estado:** fronteira inicial aprovada; contratos REST e implementação pendentes.
+**Estado:** fronteira inicial aprovada; bootstrap implementado e contratos de domínio pendentes.
 
 Este microserviço reúne autenticação, contas, credenciais, roles gerais e o
 ciclo de vida dos tokens. Ele identifica a pessoa e emite JWTs. Cada serviço
@@ -21,12 +21,15 @@ Argon2id; JWTs usam RS256 com chaves públicas publicadas por JWKS.
 
 ## Índice do serviço
 
-- [Models — dados e regras dos modelos](identidade-e-acesso/models.md)
-- [Services — regras de negócio e capacidades](identidade-e-acesso/services.md)
-- [Contratos — exposição REST](identidade-e-acesso/contratos.md)
-- [Decisões e stack — escolhas vigentes e pendências](identidade-e-acesso/decisoes-e-stack.md)
+- [Models — dados e regras dos modelos](auth-service/models.md)
+- [Services — regras de negócio e capacidades](auth-service/services.md)
+- [Contratos — exposição REST](auth-service/contratos.md)
+- [Decisões e stack — escolhas vigentes e pendências](auth-service/decisoes-e-stack.md)
 
 O [API Gateway](api-gateway.md) é uma proposta de entrada das chamadas
 externas. Seus detalhes ainda não definem os contratos deste serviço.
+
+A [rota de saudação](auth-service/contratos.md) verifica a execução local do
+bootstrap. Ela não representa uma operação de identidade.
 
 Volte ao [índice do cofre](../00-indice.md).

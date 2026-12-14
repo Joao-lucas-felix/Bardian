@@ -1,4 +1,4 @@
-# Identidade e acesso: implementar a camada de dados
+# auth-service: implementar a camada de dados
 
 **GitHub:** [#37](https://github.com/Joao-lucas-felix/Bardian/issues/37)
 ## Dependência
@@ -7,7 +7,7 @@ Bloqueada por [#36](https://github.com/Joao-lucas-felix/Bardian/issues/36).
 
 ## Objetivo
 
-Preparar a persistência do serviço único de identidade e acesso para contas,
+Preparar a persistência do auth-service para contas,
 credenciais, roles, sessões e recuperação de senha. Esta etapa começa após o bootstrap e a validação do ambiente local.
 
 ## Decisões aprovadas
@@ -64,6 +64,6 @@ física do banco deve seguir esses contratos.
 
 ## Referências
 
-[Models](../../cofre/servicos/identidade-e-acesso/models.md),
-[Services](../../cofre/servicos/identidade-e-acesso/services.md) e
-[decisões e stack](../../cofre/servicos/identidade-e-acesso/decisoes-e-stack.md).
+[Models](../../cofre/servicos/auth-service/models.md),
+[Services](../../cofre/servicos/auth-service/services.md) e
+[decisões e stack](../../cofre/servicos/auth-service/decisoes-e-stack.md).

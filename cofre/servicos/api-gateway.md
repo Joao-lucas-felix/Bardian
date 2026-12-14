@@ -16,7 +16,7 @@ as regras transversais de entrada que forem aprovadas para a plataforma.
   documentada, impedindo o encaminhamento quando a condição de acesso não for
   atendida. Uma eventual verificação adicional no Gateway ainda será definida;
   o serviço de destino valida o access token localmente em toda operação
-  protegida, conforme a [decisão aprovada](identidade-e-acesso/decisoes-e-stack.md).
+  protegida, conforme a [decisão aprovada](auth-service/decisoes-e-stack.md).
 - Encaminhar ao serviço de destino o token necessário para a validação local.
   Qualquer contexto adicional de identidade dependerá de contrato e não
   substituirá a verificação do token pelo serviço de destino.
@@ -26,10 +26,10 @@ as regras transversais de entrada que forem aprovadas para a plataforma.
 ## Limites desta responsabilidade
 
 O Gateway não é a fonte das credenciais nem o emissor dos JWTs; isso pertence ao
-[serviço de identidade e acesso](identidade-e-acesso.md). Ele não decide se uma
+[auth-service](auth-service.md). Ele não decide se uma
 pessoa pode alterar uma composição específica nem executa regras musicais. A autorização sobre
 recursos de domínio pertence ao serviço que conhece esses recursos, conforme a
-[fronteira aprovada](identidade-e-acesso/decisoes-e-stack.md).
+[fronteira aprovada](auth-service/decisoes-e-stack.md).
 
 ## Decisões pendentes
 

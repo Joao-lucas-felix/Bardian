@@ -11,7 +11,7 @@ com responsabilidade, recursos, stack e índice de suas notas temáticas.
 
 ## Serviços
 
-- [Identidade e acesso](servicos/identidade-e-acesso.md): contas, autenticação,
+- [auth-service](servicos/auth-service.md): contas, autenticação,
   roles gerais, sessões e tokens; fronteira inicial aprovada.
 
 ## Componentes em proposta
