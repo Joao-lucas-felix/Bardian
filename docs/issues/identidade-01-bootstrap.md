@@ -1,0 +1,27 @@
+# Identidade e acesso: criar o projeto com Spring Initializr
+
+**GitHub:** [#35](https://github.com/Joao-lucas-felix/Bardian/issues/35)
+## Objetivo
+
+Criar a base executável do microserviço de identidade e acesso, conforme a stack aprovada no cofre. Esta issue prepara o projeto para os incrementos seguintes; não implementa contas, autenticação nem endpoints de negócio.
+
+## Dependências e escopo
+
+- [ ] Confirmar com o autor as versões de Kotlin, Java, Spring Boot e Gradle antes de gerar o projeto; registrar as versões escolhidas em `cofre/servicos/identidade-e-acesso/decisoes-e-stack.md`.
+- [ ] Gerar o projeto pelo Spring Initializr com Kotlin, Gradle Kotlin DSL e Spring Boot com Spring Web.
+- [ ] Ajustar as dependências para a base aprovada: Spring Security, Spring Data JDBC, Flyway e driver PostgreSQL. Incluir suporte e dependências de teste necessários ao projeto, documentando a função de cada inclusão menos evidente.
+- [ ] Organizar pacote, configuração por ambiente, comando de build e `.gitignore`, sem versionar credenciais.
+- [ ] Criar um teste de inicialização da aplicação e revisar seu propósito e resultado esperado antes de executar o ciclo de implementação.
+- [ ] Atualizar o README com comandos de build, teste e execução local da aplicação.
+
+## Critérios de aceitação
+
+- [ ] O projeto compila e os testes executam pelo Gradle Wrapper em ambiente limpo.
+- [ ] A aplicação inicia sem regras de negócio ou contratos REST inventados.
+- [ ] As dependências refletem a stack aprovada; versões e componentes adicionais têm justificativa registrada.
+- [ ] Nenhuma senha, chave privada ou configuração pessoal está no repositório.
+- [ ] A configuração necessária para conectar o PostgreSQL pode ser fornecida por variáveis de ambiente na próxima issue.
+
+## Referências
+
+[Visão do serviço](../../cofre/servicos/identidade-e-acesso.md) e [decisões e stack](../../cofre/servicos/identidade-e-acesso/decisoes-e-stack.md).

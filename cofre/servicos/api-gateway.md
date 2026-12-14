@@ -14,25 +14,27 @@ as regras transversais de entrada que forem aprovadas para a plataforma.
   acordo com o contrato público que será definido posteriormente.
 - Distinguir operações públicas e operações protegidas segundo uma política
   documentada, impedindo o encaminhamento quando a condição de acesso não for
-  atendida. A forma de validar o JWT ainda não foi escolhida.
-- Encaminhar ao serviço de destino somente o contexto de identidade necessário
-  para a operação, conforme o contrato e a política de confiança que serão
-  definidos.
+  atendida. Uma eventual verificação adicional no Gateway ainda será definida;
+  o serviço de destino valida o access token localmente em toda operação
+  protegida, conforme a [decisão aprovada](identidade-e-acesso/decisoes-e-stack.md).
+- Encaminhar ao serviço de destino o token necessário para a validação local.
+  Qualquer contexto adicional de identidade dependerá de contrato e não
+  substituirá a verificação do token pelo serviço de destino.
 - Apresentar ao cliente resultados e falhas de entrada de modo coerente com os
   contratos futuros, sem transformar o Gateway em dono das regras de domínio.
 
 ## Limites desta responsabilidade
 
-O Gateway não é a fonte das credenciais nem o emissor dos JWTs; isso pertence à
-[autenticação](autenticacao-jwt.md). Ele não decide se uma pessoa pode alterar
-uma composição específica nem executa regras musicais. A autorização sobre
-recursos de domínio deve permanecer com o serviço que conhece esses recursos,
-a menos que uma futura decisão justificada estabeleça outra fronteira.
+O Gateway não é a fonte das credenciais nem o emissor dos JWTs; isso pertence ao
+[serviço de identidade e acesso](identidade-e-acesso.md). Ele não decide se uma
+pessoa pode alterar uma composição específica nem executa regras musicais. A autorização sobre
+recursos de domínio pertence ao serviço que conhece esses recursos, conforme a
+[fronteira aprovada](identidade-e-acesso/decisoes-e-stack.md).
 
 ## Decisões pendentes
 
-- Onde e como o JWT será validado nas chamadas protegidas: no Gateway, nos
-  serviços de destino ou em uma combinação documentada.
+- Se o Gateway fará alguma verificação adicional de entrada antes de encaminhar
+  a chamada; ela não substitui a validação local no serviço de destino.
 - Quais operações serão públicas ou protegidas e qual contexto de identidade
   cada serviço precisará receber.
 - Formato dos contratos externos e internos, incluindo respostas de erro.
