@@ -15,3 +15,27 @@ O [escopo atual](cofre/escopo-do-produto.md) e o planejamento estão no
 [índice do cofre de conhecimento](cofre/00-indice.md).
 As [regras de desenvolvimento desta etapa](AGENTS.md) orientam a documentação
 e as futuras implementações.
+
+## Serviço de identidade e acesso
+
+A base do serviço está em [servicos/identidade-e-acesso](servicos/identidade-e-acesso).
+Requer Java 25. Na pasta do serviço, use o Gradle Wrapper:
+
+```bash
+cd servicos/identidade-e-acesso
+./gradlew clean build
+./gradlew test
+./gradlew bootRun --args='--spring.profiles.active=bootstrap'
+```
+
+O perfil `bootstrap` permite iniciar a aplicação sem banco enquanto a
+infraestrutura local da issue #36 não está pronta. Ainda não existem rotas de
+negócio. Se a porta padrão estiver ocupada, acrescente
+`--server.port=18082` aos argumentos do comando de execução. Para a
+configuração padrão com banco, forneça as variáveis
+`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e
+`SPRING_DATASOURCE_PASSWORD` no ambiente; a conexão será validada junto com o
+Compose na próxima issue. Não salve credenciais no repositório.
+
+As versões e dependências aprovadas constam em
+[decisões e stack](cofre/servicos/identidade-e-acesso/decisoes-e-stack.md).

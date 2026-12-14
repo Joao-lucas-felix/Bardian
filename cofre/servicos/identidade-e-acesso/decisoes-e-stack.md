@@ -27,6 +27,19 @@ configuração vigente necessária para planejar e implementar o serviço.
 | Senhas | Argon2id pelo `PasswordEncoder` do Spring Security. |
 | JWT e chaves | Assinatura assimétrica RS256; publicação de chaves públicas por JWKS. |
 
+Para o bootstrap da [issue #35](../../../docs/issues/identidade-01-bootstrap.md),
+o autor confirmou em 14/12/2026: Spring Boot **4.2.0**, Kotlin **2.4.21**,
+Java **25** e Gradle **9.9.4**. O projeto foi gerado pelo Spring Initializr.
+O perfil `bootstrap` inicia o contexto sem conexão com o banco apenas nesta
+etapa; a configuração de conexão real será exercitada na issue #36.
+O gerador incluiu Spring Web, Security, Data JDBC e Flyway, além do driver
+PostgreSQL. O módulo `flyway-database-postgresql` habilita as migrações nesse
+banco; `kotlin-reflect` e `jackson-module-kotlin` apoiam, respectivamente, a
+integração das classes Kotlin com o framework e a serialização JSON. Os
+starters de teste correspondentes e `kotlin-test-junit5` sustentam os testes
+de contexto e os futuros testes de cada camada. O perfil padrão recebe URL,
+usuário e senha pelas variáveis de ambiente reconhecidas pelo framework.
+
 O serviço próprio foi escolhido para manter as capacidades de identidade sob
 controle do projeto. A validação local evita dependência síncrona do emissor em
 cada requisição protegida. PostgreSQL permite estudar a consistência da
