@@ -1,0 +1,11 @@
+.gradle/
+build/
+.idea/
+.vscode/
+secrets/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
