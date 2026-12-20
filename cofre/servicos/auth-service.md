@@ -1,6 +1,7 @@
 # auth-service
 
-**Estado:** fronteira inicial aprovada; bootstrap implementado e contratos de domínio pendentes.
+**Estado:** fronteira inicial aprovada; bootstrap e ambiente local implementados;
+contratos de domínio pendentes.
 
 Este microserviço reúne autenticação, contas, credenciais, roles gerais e o
 ciclo de vida dos tokens. Ele identifica a pessoa e emite JWTs. Cada serviço
@@ -31,5 +32,7 @@ externas. Seus detalhes ainda não definem os contratos deste serviço.
 
 A [rota de saudação](auth-service/contratos.md) verifica a execução local do
 bootstrap. Ela não representa uma operação de identidade.
+O [ambiente local](auth-service/decisoes-e-stack.md) executa o serviço e o banco
+com dados persistentes para apoiar os próximos incrementos.
 
 Volte ao [índice do cofre](../00-indice.md).

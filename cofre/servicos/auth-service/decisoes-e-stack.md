@@ -40,6 +40,16 @@ starters de teste correspondentes e `kotlin-test-junit5` sustentam os testes
 de contexto e os futuros testes de cada camada. O perfil padrão recebe URL,
 usuário e senha pelas variáveis de ambiente reconhecidas pelo framework.
 
+Na [issue #36](../../../docs/issues/auth-service-02-compose.md), o autor aprovou
+um Dockerfile em duas etapas, com `eclipse-temurin:25-jdk-noble` para construir
+e `eclipse-temurin:25-jre-noble` para executar o serviço. O PostgreSQL local
+usa `postgres:17.12-trixie` e volume nomeado. O perfil
+`application-compose.properties` concentra URL JDBC e usuário do ambiente
+local. A senha fica em `servicos/auth-service/secrets/db_password`, ignorada
+pelo Git, montada nos dois contêineres como segredo do Compose. O Spring
+importa esse arquivo por `configtree`; o PostgreSQL usa `POSTGRES_PASSWORD_FILE`.
+As tags do Temurin recebem correções da versão 25 quando a imagem é reconstruída.
+
 O serviço próprio foi escolhido para manter as capacidades de identidade sob
 controle do projeto. A validação local evita dependência síncrona do emissor em
 cada requisição protegida. PostgreSQL permite estudar a consistência da
