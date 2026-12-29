@@ -10,13 +10,13 @@ em [Models](models.md); métodos, caminhos e payloads pertencem a
 
 | Capacidade | Regra de negócio conhecida | Pendente |
 | --- | --- | --- |
-| Cadastro | Cria conta com email único; `username` e `tag` podem se repetir. | Campos obrigatórios, validações e role inicial. |
+| Cadastro | Cria conta com email único e role inicial `common_user`. O serviço gera inicialmente uma tag aleatória de quatro dígitos. `username` e `tag` podem se repetir. | Validações dos campos e implementação da geração na issue #38. |
 | Login | Verifica email e senha e, em sucesso, fornece access e refresh tokens. | Política de tentativas, erros e condições de conta impedida. |
 | Gestão da conta | O titular altera seus dados. Um `admin` poderá moderar `username`, `first_name` e `last_name` de outra conta. | Campos editáveis e efeito da troca de email. |
 | Senha | A troca pelo titular exige a senha atual. Troca e recuperação impedem novas renovações com refresh tokens. | Alcance do encerramento das sessões e erros. |
-| Recuperação | Usa link único enviado ao email da conta. | Prazo, consumo do link, entrega e efeitos após redefinição. |
+| Recuperação | Usa link de uso único enviado ao email da conta, com validade de 30 minutos. | Entrega, reenvio e efeitos após redefinição. |
 | Roles | Uma conta `admin` poderá promover outra conta; a primeira será criada por script. | Regras completas de atribuição, remoção e auditoria. |
-| Renovação | Cada refresh token aceito é substituído; a sessão conserva o limite total de 12 horas. | Tratamento da duplicação simultânea e mecanismo transacional. |
+| Renovação | Cada refresh token aceito é substituído e a sessão conserva o limite total de 12 horas. A reapresentação de token consumido revoga a sessão afetada. | Emissão e validação de tokens na issue #38. |
 | Logout | Impede novas renovações em todas as sessões da conta. | Detalhes do fluxo e da resposta. |
 
 ## Autorização e tokens
@@ -33,10 +33,24 @@ mudança de role devem impedir novas renovações; o alcance por sessão dos tr�
 últimos eventos ainda está aberto.
 
 Somente uma de duas renovações simultâneas com o mesmo refresh token pode ter
-sucesso. A segunda falha sem emitir tokens. Reutilização suspeita de token já
-consumido encerra a sessão afetada. O critério para distinguir duplicação
-acidental de reutilização suspeita e o efeito da duplicação na sessão ainda
-precisam ser definidos.
+sucesso. A segunda falha sem emitir tokens e revoga a sessão afetada caso o
+token já tenha sido consumido. A regra também se aplica a uma repetição
+acidental.
+
+## Operações transacionais da issue #37
+
+O bloqueio da linha da conta serializa a criação de sessões, a rotação e o
+logout. A transação de renovação verifica expiração, revogação e
+identificador ativo. Ao aceitar o token, registra seu identificador como
+consumido e grava o próximo identificador na mesma transação. A decisão sobre
+o efeito de uma duplicação simultânea consta nas [decisões de persistência](decisoes-e-stack.md#persistência-na-issue-37).
+
+O logout revoga as sessões existentes da conta em uma transação. Uma sessão
+criada por autenticação posterior inicia um novo ciclo. O consumo da prova de
+recuperação deve verificar validade e uso anterior atomicamente. O fluxo que
+aplicar a nova senha deve confirmar a atualização da credencial e o consumo
+da prova juntos. Emitir uma nova prova invalida a anterior na mesma
+transação. Os registros estão descritos em [Models](models.md#esquema-de-persistência-da-issue-37).
 
 O [API Gateway](../api-gateway.md) pode encaminhar chamadas e aplicar políticas
 transversais futuras, sem assumir a autenticação, a emissão de tokens ou as
