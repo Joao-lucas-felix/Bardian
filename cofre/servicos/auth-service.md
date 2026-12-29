@@ -1,6 +1,7 @@
 # auth-service
 
 **Estado:** fronteira inicial aprovada; bootstrap e ambiente local implementados;
+camada de dados em revisão na [issue #37](../../docs/issues/auth-service-03-dados.md);
 contratos de domínio pendentes.
 
 Este microserviço reúne autenticação, contas, credenciais, roles gerais e o
