@@ -57,14 +57,134 @@ rotação concorrente; o mecanismo concreto ainda requer desenho e teste.
 
 ## Pendências para implementação
 
-- Fechar os [contratos REST](contratos.md), as claims, o prazo do access token e
-  a distinção verificável entre tipos de JWT.
-- Definir parâmetros de Argon2id, gestão e rotação de chaves, cache do JWKS e
-  comportamento diante de indisponibilidade.
-- Escolher tecnologia de envio de email e definir reenvio da prova de
-  recuperação. Planejar backup, observabilidade e deploy.
+- Fechar os [contratos REST](contratos.md). A emissão interna segue os
+  [perfis JWT aprovados](#perfis-jwt-do-login).
+- Definir a resposta dos serviços consumidores diante da indisponibilidade
+  do JWKS e o procedimento operacional de invalidação dos caches.
+- Configurar o destino de recuperação por ambiente. Planejar backup,
+  observabilidade e deploy.
 - Confirmar regras ainda abertas de [Models](models.md) e [Services](services.md)
   antes dos testes e do código.
+
+## Primeiro administrador
+
+**Implementado na issue #38.** Um bean de configuração executa a inserção
+inicial do administrador no banco durante a inicialização. O usuário e a
+senha vêm de variáveis de ambiente. A senha é persistida conforme a
+[política de credenciais](#credencial-no-cadastro).
+O usuário informado é o email de login. Uma variável própria informa o
+username público. O cadastro gera a tag e deixa os nomes opcionais vazios.
+O bean exige habilitação explícita e executa após as migrações, fora do
+perfil de bootstrap. Configuração inválida impede a inicialização.
+
+A transação serializa o provisionamento entre instâncias no banco. Com
+um administrador existente, preserva contas, credenciais e sessões. Sem
+administrador, cria conta, hash e roles common_user e admin em conjunto.
+Uma colisão de email com conta comum cancela a inicialização.
+A auditoria persistida e a moderação de perfis ficam para outra etapa.
+O [plano de conclusão](../../../docs/issues/auth-service-04-plano-final.md#primeiro-administrador)
+registra os cenários aprovados.
+
+Para habilitar no ambiente do processo, use
+`BARDIAN_AUTH_INITIAL_ADMIN_ENABLED=true` e defina
+`BARDIAN_AUTH_INITIAL_ADMIN_EMAIL`, `BARDIAN_AUTH_INITIAL_ADMIN_USERNAME` e
+`BARDIAN_AUTH_INITIAL_ADMIN_PASSWORD`.
+
+## Entrega da recuperação na issue #38
+
+**Implementado.** O serviço recebe os pedidos de
+recuperação em uma fila assíncrona em memória e envia por uma porta com
+adaptador SMTP configurável. A aceitação da fila independe da existência
+da conta. Indisponibilidade da fila deve produzir o mesmo resultado para
+endereços conhecidos e desconhecidos. Reinícios podem descartar pedidos
+pendentes. A URL de destino usa base HTTPS configurada pelo ambiente.
+
+A prova usa 32 bytes aleatórios de fonte criptográfica. O serviço persiste
+apenas seu resumo SHA-256. As regras de [emissão, reenvio e
+consumo](services.md#recuperação-na-issue-38) pertencem ao caso de uso.
+
+Ative com `BARDIAN_AUTH_RECOVERY_ENABLED=true`, informe
+`BARDIAN_AUTH_RECOVERY_FROM` e `BARDIAN_AUTH_RECOVERY_URL` e configure a
+conexão SMTP pelas propriedades `spring.mail` do ambiente.
+
+## Credencial no cadastro
+
+Para o [cadastro da issue #38](services.md#cadastro-na-issue-38), o autor
+aprovou os parâmetros padrão do codificador Argon2id do Spring Security.
+O serviço entrega ao codificador a senha normalizada conforme o contrato
+interno. O codificador usa Bouncy Castle em execução. A credencial persistida
+contém somente o hash codificado. Na gravação concorrente, o serviço traduz
+especificamente a violação do índice `accounts_email_unique` para o resultado
+de email duplicado.
+
+## Perfis JWT do login
+
+**Aprovados pelo autor para a issue #38.** O [login interno](services.md#login-na-issue-38)
+emite dois JWTs assinados com RS256. Ambos têm `kid` para identificar a
+chave. O cabeçalho assinado `typ` vale `bardian-access+jwt` para acesso e
+`bardian-refresh+jwt` para renovação.
+
+A implementação usa Nimbus JOSE + JWT via dependência JOSE do Spring
+Security. O emissor interno recebe o identificador da chave e o par RSA.
+Os testes fornecem uma chave efêmera e um relógio fixo.
+
+| Claim | Access token | Refresh token |
+| --- | --- | --- |
+| `iss` | Emissor configurado por ambiente. | Mesmo emissor. |
+| `sub` | UUID da conta. | UUID da conta. |
+| `aud` | Identificador da API de destino, inicialmente `bardian-auth-api`. | `bardian-auth-refresh`. |
+| `iat` | Instante da emissão. | Instante da emissão ou da rotação. |
+| `exp` | O menor valor entre 15 minutos após a emissão e o fim da sessão. | Fim original da sessão, no máximo 12 horas após sua criação. |
+| `jti` | UUID próprio do access token. | UUID do refresh token, registrado como identificador ativo da sessão. A rotação atribui um novo UUID. |
+| `sid` | UUID da sessão. | UUID da sessão. |
+| `roles` | Lista das roles gerais da conta no momento da emissão. | Ausente. A renovação consulta as roles atuais antes de emitir outro access token. |
+
+Cada validador exige a combinação de `typ` e `aud` do seu perfil e verifica
+algoritmo, assinatura, emissor, expiração e claims obrigatórias. O serviço
+de destino valida o access token localmente e só então usa as roles
+assinadas. Uma mudança posterior de role pode levar até a expiração do
+token para surtir efeito nesse serviço.
+
+Na renovação, o serviço de identidade também verifica se a sessão pertence
+à conta e aplica as [regras de rotação e revogação](services.md#operações-transacionais-da-issue-37).
+O material de assinatura segue o [provisionamento aprovado](#provisionamento-e-rotação-rsa).
+
+## Provisionamento e rotação RSA
+
+**Decisão aprovada e implementada na issue #38.** Provisionar fora da aplicação um
+par RSA de 3072 bits por chave. A chave privada ativa fica em PEM PKCS#8,
+montada como segredo somente leitura no serviço. O arquivo público JWKS é
+separado e pode conter a chave ativa, a próxima e as anteriores em validação.
+Cada chave tem um `kid` distinto. O perfil de execução falha ao iniciar se
+faltar configuração, se houver IDs duplicados ou se a privada não corresponder
+à chave pública do `kid` ativo. O perfil de verificação local pode iniciar
+sem material de assinatura.
+
+Ao executar com assinatura, defina estas propriedades no ambiente da
+aplicação. Os caminhos podem ser absolutos ou URIs `file:`.
+
+| Propriedade | Valor |
+| --- | --- |
+| `bardian.auth.signing.enabled` | `true` para carregar as chaves e servir o JWKS. |
+| `bardian.auth.signing.issuer` | Identificador do emissor no ambiente. |
+| `bardian.auth.signing.active-kid` | Identificador da chave que assina novos tokens. |
+| `bardian.auth.signing.private-key` | Caminho do PEM PKCS#8 montado como segredo somente leitura. |
+| `bardian.auth.signing.public-jwks` | Caminho do JWKS público. Cada chave RSA declara `kid`, `use: sig` e `alg: RS256`. |
+
+Os arquivos são lidos na inicialização. Aplique cada fase da rotação
+com uma nova inicialização das instâncias usando os arquivos dessa fase.
+
+A rotação é manual. Primeiro, publicar a próxima chave pública e aguardar
+5 minutos após todas as instâncias servirem o conjunto atualizado. Em seguida,
+ativar a nova chave privada e seu `kid` em todas as instâncias. Apenas a ativa
+assina novos tokens. As públicas anteriores continuam disponíveis para
+validação até 12 horas e 5 minutos após a última assinatura com a chave
+antiga. Essa margem operacional não altera a expiração dos JWTs. A chave
+privada anterior pode sair do ambiente ativo após a troca.
+
+Em caso de comprometimento, retirar a chave pública imediatamente e
+invalidar o cache dos validadores. O [contrato JWKS](contratos.md#publicação-de-chaves)
+define o endereço e o cache HTTP.
 
 ## Persistência na issue #37
 
@@ -72,7 +192,8 @@ O pacote `models` reúne o modelo persistido e a interface de repositório
 associada no mesmo arquivo, como `AccountRecord` e `AccountRepository`.
 O pacote `repositories` reúne os repositórios com implementação explícita
 para contas, sessões e provas de recuperação. O resultado da renovação
-(`RefreshOutcome`) acompanha o repositório de sessões.
+(`RefreshOutcome`) acompanha o repositório de sessões. Os resultados do
+caso de uso estão no [contrato interno](services.md#renovação-e-logout-na-issue-38).
 
 O autor confirmou que uma conta pode acumular roles e que a issue cobre
 credenciais locais. O esquema está em [Models](models.md#esquema-de-persistência-da-issue-37)
@@ -99,8 +220,9 @@ e [Services](services.md#operações-transacionais-da-issue-37).
 
 A [issue #38](../../../docs/issues/auth-service-04-servico.md) usa a camada de
 dados para cadastro, login, gestão de conta e roles, renovação, logout e
-recuperação. Ela define os parâmetros de Argon2id, emissão e validação dos
-JWTs, JWKS, entrega de email e regras de autorização dos casos de uso.
+recuperação. Ela usa a configuração de [Argon2id aprovada](#credencial-no-cadastro)
+e abrange emissão e validação dos JWTs, JWKS, entrega de email e regras de
+autorização dos casos de uso.
 
 ### Cenários para revisão antes dos testes
 

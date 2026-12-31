@@ -55,12 +55,11 @@ contas, credenciais, roles e ciclo de vida dos tokens.
   de uma conta para emails desconhecidos.
 - [ ] Testes e validação manual cobrem os fluxos aprovados.
 
-## Decisões a fechar antes da implementação
+## Planejamento dos incrementos finais
 
-Claims e validade final do access token (15 minutos ainda são proposta),
-parâmetros do Argon2id, ciclo de rotação/cache das chaves, escopo da revogação
-após troca de senha ou role, regras de `admin`/`common_user`, prazo do link de
-recuperação e estratégia de entrega de email.
+As regras dos casos de uso e as escolhas técnicas estão no cofre. O
+[plano de conclusão](auth-service-04-plano-final.md) reúne os cenários de
+teste para revisão antes da implementação.
 
 ## Referências
 

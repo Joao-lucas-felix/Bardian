@@ -27,9 +27,9 @@ Uma conta pode acumular roles. A proposta de persistência usa um catálogo e
 uma associação muitos-para-muitos, com unicidade por par conta–role.
 
 `admin` e `common_user` distinguem acesso administrativo e comum. O cadastro
-atribui `common_user`. As regras de remoção de roles aguardam definição. A
-primeira conta `admin` será criada por um script de inicialização, conforme
-orientação do autor; o mecanismo segue aberto.
+atribui `common_user`. Veja as
+[regras de alteração](services.md#senha-e-roles-na-issue-38) e o
+[provisionamento inicial](decisoes-e-stack.md#primeiro-administrador).
 
 ## Sessão e tokens
 
