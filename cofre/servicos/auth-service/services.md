@@ -10,14 +10,14 @@ em [Models](models.md); métodos, caminhos e payloads pertencem a
 
 | Capacidade | Regra de negócio conhecida | Pendente |
 | --- | --- | --- |
-| Cadastro | Aplica o [contrato interno de cadastro](#cadastro-na-issue-38). | Exposição REST na issue #39. |
+| Cadastro | Aplica o [contrato interno de cadastro](#cadastro-na-issue-38). | — |
 | Login | Aplica o [contrato interno de login](#login-na-issue-38). | Política de tentativas e condições de conta impedida. |
 | Gestão da conta | [Consulta, edição e troca de email](#conta-na-issue-38). | Moderação de perfis em outra etapa. |
-| Senha | [Troca autenticada e revogação](#senha-e-roles-na-issue-38). | Exposição REST na issue #39. |
+| Senha | [Troca autenticada e revogação](#senha-e-roles-na-issue-38). | — |
 | Recuperação | [Solicitação e redefinição por prova temporária](#recuperação-na-issue-38). | Configuração da URL no ambiente de entrega. |
 | Roles | [Atribuição e remoção de admin](#senha-e-roles-na-issue-38) e [provisionamento inicial](decisoes-e-stack.md#primeiro-administrador). | Auditoria em outra etapa. |
-| Renovação | Cada refresh token aceito é substituído e a sessão conserva o limite total de 12 horas. A reapresentação de token consumido revoga a sessão afetada. | Exposição REST na issue #39. Ver [contrato interno](#renovação-e-logout-na-issue-38). |
-| Logout | Impede novas renovações em todas as sessões da conta. | Exposição REST na issue #39. Ver [contrato interno](#renovação-e-logout-na-issue-38). |
+| Renovação | Cada refresh token aceito é substituído e a sessão conserva o limite total de 12 horas. A reapresentação de token consumido revoga a sessão afetada. | — |
+| Logout | Impede novas renovações em todas as sessões da conta. | — |
 
 ## Autorização e tokens
 
@@ -133,7 +133,7 @@ Campos inválidos produzem um resultado com os nomes dos campos e os motivos,
 sem ecoar os valores recebidos. Email duplicado tem resultado interno próprio,
 inclusive quando dois cadastros concorrem entre si. Outra falha de
 persistência cancela a transação e é propagada ao chamador. A
-[exposição HTTP](contratos.md) da issue #39 deve definir a resposta pública
+[exposição HTTP](contratos.md) da issue #39 define a resposta pública
 sem revelar a existência da conta.
 
 ## Login na issue #38
