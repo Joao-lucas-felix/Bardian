@@ -57,8 +57,6 @@ rotação concorrente; o mecanismo concreto ainda requer desenho e teste.
 
 ## Pendências para implementação
 
-- Fechar os [contratos REST](contratos.md). A emissão interna segue os
-  [perfis JWT aprovados](#perfis-jwt-do-login).
 - Definir a resposta dos serviços consumidores diante da indisponibilidade
   do JWKS e o procedimento operacional de invalidação dos caches.
 - Configurar o destino de recuperação por ambiente. Planejar backup,
@@ -245,3 +243,12 @@ persistência, use um PostgreSQL de testes com esquema vazio e informe
 `SPRING_DATASOURCE_USERNAME` e, quando exigida pelo banco,
 `SPRING_DATASOURCE_PASSWORD`. O contexto aplica as migrações ao iniciar.
 As verificações de bootstrap continuam disponíveis sem banco.
+
+## Transporte web na issue #39
+
+A escolha do cookie HttpOnly restringe a leitura do refresh token pelo JavaScript. O [contrato de transporte](contratos.md#transporte-de-tokens-no-navegador) define a entrega, a rotação, o logout e a proteção CSRF.
+
+Na #39, a API adota Problem Details com código estável para separar o
+tratamento pelo cliente da mensagem de exibição. A rota dedicada entrega
+a prova CSRF sem exigir leitura dos cookies pelo cliente. Os nomes, caminhos
+e respostas ficam em [Contratos](contratos.md#cookie-e-a-prova-csrf).

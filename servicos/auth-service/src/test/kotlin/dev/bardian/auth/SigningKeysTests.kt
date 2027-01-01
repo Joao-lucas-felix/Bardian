@@ -202,7 +202,7 @@ class JwksPublicationTests(@Autowired private val mvc: MockMvc) {
 }
 
 /** Arquivos de teste com dois pares RSA de 3072 bits e um conjunto exclusivamente público. */
-private data class ArquivosDeChaves(val privadaAnterior: Path, val privadaNova: Path, val publicas: Path) {
+internal data class ArquivosDeChaves(val privadaAnterior: Path, val privadaNova: Path, val publicas: Path) {
     companion object {
         private val pares by lazy {
             val gerador = KeyPairGenerator.getInstance("RSA").apply { initialize(3072) }

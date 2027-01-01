@@ -1,8 +1,6 @@
 # auth-service
 
-**Estado:** fronteira inicial aprovada; bootstrap e ambiente local implementados;
-camada de dados em revisão na [issue #37](../../docs/issues/auth-service-03-dados.md);
-contratos de domínio pendentes.
+**Estado:** dados e casos de uso implementados nas issues #37 e #38. Os contratos REST foram implementados na #39, com o [transporte de tokens no navegador](auth-service/contratos.md#transporte-de-tokens-no-navegador) aprovado.
 
 Este microserviço reúne autenticação, contas, credenciais, roles gerais e o
 ciclo de vida dos tokens. Ele identifica a pessoa e emite JWTs. Cada serviço

@@ -28,10 +28,10 @@ cd servicos/auth-service
 ./gradlew bootRun --args='--spring.profiles.active=bootstrap'
 ```
 
-O perfil `bootstrap` permite iniciar a aplicação sem banco. Ainda não existem
-rotas de negócio. Para verificar a execução sem credenciais, acesse
+O perfil `bootstrap` permite iniciar a aplicação sem banco. Consulte os
+[contratos do serviço](cofre/servicos/auth-service/contratos.md) para os perfis com banco. Para verificar a execução sem credenciais, acesse
 `http://localhost:8080/api/v1/greeting?name=Joao`; a resposta esperada é
-`{"message":"Hello, Joao!"}`. As demais rotas continuam protegidas.
+`{"message":"Hello, Joao!"}`. No perfil bootstrap sem chaves, apenas a saudação é pública.
 
 Se a porta padrão estiver ocupada, acrescente
 `--server.port=18082` aos argumentos do comando de execução. Para a

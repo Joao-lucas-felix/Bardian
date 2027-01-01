@@ -53,6 +53,17 @@ class TokenService(
         return LoginResult.Authenticated(assinar(Perfil.ACESSO, acesso), assinar(Perfil.RENOVACAO, renovacao))
     }
 
+    /** Obtém identidade e roles somente de acesso válido e ainda vigente. */
+    internal fun identidade(token: String): Identidade? {
+        val agora = relogio.instant()
+        val dados = claimsVerificadas(token, Perfil.ACESSO, agora) ?: return null
+        if (!dados.expirationTime.toInstant().isAfter(agora)) return null
+        return Identidade(UUID.fromString(dados.subject), dados.getStringListClaim("roles").toSet())
+    }
+
+    /** Identidade autenticada para autorização local. */
+    class Identidade(val id: UUID, val roles: Set<String>)
+
     /** Confirma que [token] tem assinatura válida e atende ao perfil de acesso. */
     fun isValidAccessToken(token: String): Boolean = validar(token, Perfil.ACESSO)
 
